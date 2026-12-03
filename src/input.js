@@ -87,7 +87,7 @@
     s.l = k.l > 0 || !!pad.l || !!btn.l; s.r = k.r > 0 || !!pad.r || !!btn.r; s.u = k.u > 0 || !!pad.u || !!btn.u; s.d = k.d > 0 || !!pad.d || !!btn.d;
     s.a = k.a > 0 || !!pad.a || !!btn.a;
   };
-  /* 한 걸음이 끝나면 '방금 눌림'을 지운다 */
+  /* 한 틱이 끝나면 '방금 눌림'을 지운다 */
   Input.prototype.endStep = function () {
     const s = this.s; s.aEdge = s.bEdge = s.selEdge = s.pauseEdge = s.bigEdge = s.mu = s.md = s.ml = s.mr = s.ok = s.back = s.any = false; s.tap = null;
   };

@@ -1,5 +1,5 @@
 /* 게임 규칙 — 헬기의 움직임, 사람을 태우고 내리기, 적과 탄.
-   한 걸음은 1/60초다. 속도는 '한 걸음에 몇 칸'으로 적는다. */
+   한 틱은 1/60초다. 속도는 '한 틱에 몇 칸'으로 적는다. */
 (function () {
   'use strict';
   const DS = window.DS, W = DS.W, VH = DS.VH, PI = Math.PI;
@@ -141,7 +141,7 @@
     const want = p.face ? fwd * 0.2 + (inp.d && fwd > 0.2 && !p.landed ? 0.2 : 0) : fwd * 0.14;
     p.rot += (want - p.rot) * 0.15;
 
-    // 옆으로: 벽(한 걸음에 3.5칸보다 높이 솟은 땅, 내려온 천장, 몸이 들어가지 않는 틈)에 막히면 튕긴다
+    // 옆으로: 벽(한 틱에 3.5칸보다 높이 솟은 땅, 내려온 천장, 몸이 들어가지 않는 틈)에 막히면 튕긴다
     const ox = p.x, oy = p.y;
     let nx = clamp(p.x + p.vx, 16, L.len - 16), fl = this.floor(nx), ce = this.roof(nx);
     if (nx !== p.x && ((p.y + K.HB) - fl.y > K.WALL || ce - (p.y - K.HT) > K.WALL || fl.y - ce < K.HB + K.HT + 1)) {
@@ -193,7 +193,7 @@
   };
   G.turnTo = function (sg) { const p = this.pl; if (p.face === sg) return; p.from = p.face; p.face += sg; p.turn = K.TURN; this.sfx('page'); };
 
-  /* ───────── 한 걸음 ───────── */
+  /* ───────── 한 틱 ───────── */
   G.update = function (inp) {
     this.modeT++;
     if (this.mode === 'brief') { this.t++; if (this.modeT > 20 && (inp.ok || inp.aEdge || inp.tap)) { this.mode = 'play'; this.modeT = 0; this.sfx('ok'); } return; }

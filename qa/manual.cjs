@@ -1,4 +1,4 @@
-// 손 조작 확인: 키를 누르고 정해진 걸음만큼 돌린다
+// 손 조작 확인: 키를 누르고 정해진 틱만큼 돌린다
 const { chromium } = require('/home/user/node_modules/playwright');
 const path = require('path'), fs = require('fs');
 (async () => {

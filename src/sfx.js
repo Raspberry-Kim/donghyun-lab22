@@ -131,7 +131,7 @@
     },
     /* 승리 팡파르를 울린다. 소리가 꺼져 있거나 소리 장치가 아직 열리지 않았으면 내지 않는다 */
     pomp() { if (!ac || muted || ac.state !== 'running') return false; try { pomp(); } catch (_) { hush(); return false; } played.push('pomp'); if (played.length > 40) played.shift(); return true; },
-    /* 헬기 날개 소리. rate는 날개가 도는 빠르기(1이 보통, 0이면 끈다), lvl은 세기(1이 보통). 걸음마다 불러도 된다 */
+    /* 헬기 날개 소리. rate는 날개가 도는 빠르기(1이 보통, 0이면 끈다), lvl은 세기(1이 보통). 틱마다 불러도 된다 */
     rotor(rate, lvl) { try { rotorSet(rate, lvl); } catch (_) { } },
     get rotorState() { return rot ? { on: rot.on, rate: rot.rate, lvl: rot.lvl } : { on: false, rate: 0, lvl: 0 }; },
     /* 팡파르를 멈춘다(짧은 효과음은 그대로 둔다) */
