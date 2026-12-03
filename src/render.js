@@ -13,7 +13,7 @@
   }
   const R = Render.prototype;
 
-  /* 스테이지가 바뀌면 앞 장의 땅 그림은 버리고, 새 땅은 화면에 가까운 조각부터 한 걸음에 하나씩 그린다 */
+  /* 스테이지가 바뀌면 앞 장의 땅 그림은 버리고, 새 땅은 화면에 가까운 조각부터 한 틱에 하나씩 그린다 */
   R.prepare = function (L) {
     Object.keys(this.chunks).forEach(k => { this.chunks[k].width = this.chunks[k].height = 0; }); this.chunks = {};
     if (this.far) { this.far.width = this.far.height = 0; }

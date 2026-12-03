@@ -13,7 +13,7 @@ let fails = 0; const ok = (c, m, x) => { if (!c) fails++; console.log((c ? 'ok  
   const adv = ms => pg.evaluate(ms => window.advanceTime(ms), ms);
   await open('');
 
-  /* ① 엔진 왕복: 일곱 스테이지 × 무적 켬·끔, 여러 시점에서 저장하고 원본과 복원본을 600걸음 나란히 돌린다 */
+  /* ① 엔진 왕복: 일곱 스테이지 × 무적 켬·끔, 여러 시점에서 저장하고 원본과 복원본을 600틱 나란히 돌린다 */
   const r = await pg.evaluate(() => {
     const DS = window.DS, auto = window.__donghyunchop.autoPilot, N = DS.STAGES.length;
     /* 자동 조종에 기관포·보조 무기·무기 바꾸기를 더한다. 판 상태만 보고 정하므로 원본과 복원본이 같은 입력을 받는다 */
